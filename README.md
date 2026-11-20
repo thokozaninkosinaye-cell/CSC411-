@@ -10,11 +10,11 @@ A REST-based integration of **Home Affairs**, **Police**, and **Commerce & Indus
 
 | Full Name | Student Number | GitHub Username |
 |---|---:|---|
-| Thokozani | 142972 | @thokozaninkosinaye-cell |
+| Dlamini Thokozani | 142972 | @thokozaninkosinaye-cell |
 | Mkhonta Sihlanganisiwe | 202203677 | [@mkhontasihlanganisiwe-tech](https://github.com/mkhontasihlanganisiwe-tech) |
 | Vilane Wandile Ntokozo | 202401117 | [@Ntokovila](https://github.com/Ntokovila) |
 | Magagula Wandile | 202303787 | [@Wandilesandzisomagagula](https://github.com/Wandilesandzisomagagula) |
-| Gina Thando | Pending | Pending |
+| Gina Thandolwethu | 202004162 | Pending |
 
 *Please update the entries marked **Pending** when the outstanding details are confirmed.*
 
