@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "Legal Status Checker",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "key-labour"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/api/v1/health",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Individual - compliant citizen",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "key-labour"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/api/v1/compliance/individuals/8001015800081",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "compliance",
+            "individuals",
+            "8001015800081"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Individual - expired permit",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "key-labour"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/api/v1/compliance/individuals/CN5566772",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "compliance",
+            "individuals",
+            "CN5566772"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Individual - warrant (police role sees cases)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "key-police"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/api/v1/compliance/individuals/ZM3344553",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "compliance",
+            "individuals",
+            "ZM3344553"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Company - labour violation",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "key-labour"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/api/v1/compliance/companies/C-2021-077",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "compliance",
+            "companies",
+            "C-2021-077"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Company - expired licence",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "key-labour"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/api/v1/compliance/companies/C-2020-014",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "compliance",
+            "companies",
+            "C-2020-014"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Employment check - lawful",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "key-labour"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/api/v1/compliance/employment-checks",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "compliance",
+            "employment-checks"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_number\": \"EG7788991\",\n  \"company_reg\": \"C-2019-001\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Employment check - wrong employer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "key-labour"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/api/v1/compliance/employment-checks",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "compliance",
+            "employment-checks"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_number\": \"PT9900114\",\n  \"company_reg\": \"C-2019-001\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Audit trail (admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-API-Key",
+            "value": "key-admin"
+          }
+        ],
+        "url": {
+          "raw": "{{gateway}}/api/v1/audit",
+          "host": [
+            "{{gateway}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "audit"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "gateway",
+      "value": "http://127.0.0.1:5000"
+    }
+  ]
+}
