@@ -18,107 +18,49 @@ A REST-based integration of **Home Affairs**, **Police**, and **Commerce & Indus
 
 *Please update the entries marked **Pending** when the outstanding details are confirmed.*
 
-## Project Architecture
-
-```text
+## Architecture
+```
 Web client / Postman --> Gateway :5000 (auth, RBAC, orchestration, rules, audit)
                            |--> Home Affairs :5001   immigration status, permits
                            |--> Police :5002         clearance, cases
                            '--> Commerce & Ind. :5003 company standing, employees, violations
 ```
+Diagrams (DOT + PNG) are in `docs/`; the full report is `docs/Report_Legal_Status_Checker.pdf`.
 
-Architecture and design diagrams (DOT and PNG) are in `docs/`. The project report is available at `docs/Report_Legal_Status_Checker.pdf`.
-
-## Requirements
-
-- Python 3
-- Dependencies listed in `requirements.txt`
-
-## Installation and Running the Project
-
-Create and activate a virtual environment, then install the dependencies:
-
+## Run
 ```bash
-python -m venv venv
-
-# macOS / Linux
-source venv/bin/activate
-
-# Windows
-venv\Scripts\activate
-
+python -m venv venv && source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+python run_all.py                                    # open http://127.0.0.1:5000
+python -m unittest discover -s tests -t .            # 19 tests
 ```
+Or run each service separately: `python -m services.home_affairs.app`, `python -m services.police.app`,
+`python -m services.commerce.app`, `python -m gateway.app` (ports 5001, 5002, 5003, 5000).
 
-Start all services:
+## Accounts: sign up and log in
+Open http://127.0.0.1:5000 - the first screen is **Log in / Sign up**. Create an account (username, password, ministry),
+and you are signed in immediately; next time just log in with the same username and password.
+- `POST /api/v1/auth/register` and `POST /api/v1/auth/login` return the same short-lived bearer token as the API-key route.
+- Passwords are stored only as salted hashes (`data/users.db`). Sign-up can create Police, Immigration or Labour accounts, never Administrator.
+- Set `ALLOW_SIGNUP=0` to close self-registration. The demo API keys remain available under "Use a demo API key instead".
 
+## API keys (demo)
+`key-immigration`, `key-police`, `key-labour`, `key-admin` sent as header `X-API-Key`.
+
+## Try it
 ```bash
-python run_all.py
+curl -H "X-API-Key: key-labour" http://127.0.0.1:5000/api/v1/compliance/individuals/CN5566772
+curl -H "X-API-Key: key-labour" http://127.0.0.1:5000/api/v1/compliance/companies/C-2019-001
+curl -X POST -H "X-API-Key: key-labour" -H "Content-Type: application/json" \
+     -d '{"id_number":"PT9900114","company_reg":"C-2019-001"}' \
+     http://127.0.0.1:5000/api/v1/compliance/employment-checks
 ```
+Import `postman/legal-status-checker.postman_collection.json` into Postman or Insomnia.
 
-Open the application at `http://127.0.0.1:5000`.
-
-Run the integration tests:
-
-```bash
-python -m unittest discover -s tests -t .
-```
-
-Alternatively, run each service separately:
-
-```bash
-python -m services.home_affairs.app
-python -m services.police.app
-python -m services.commerce.app
-python -m gateway.app
-```
-
-The individual services use ports `5001`, `5002`, `5003`, and `5000` for the gateway, respectively.
-
-## Demo API Keys
-
-The demonstration API keys are sent in the `X-API-Key` request header:
-
-- `key-immigration`
-- `key-police`
-- `key-labour`
-- `key-admin`
-
-These are demonstration credentials only. Do not use real or production credentials in this project repository.
-
-## Example API Requests
-
-Check an individual's compliance status:
-
-```bash
-curl -H "X-API-Key: key-labour" \
-  http://127.0.0.1:5000/api/v1/compliance/individuals/CN5566772
-```
-
-Check a company's compliance status:
-
-```bash
-curl -H "X-API-Key: key-labour" \
-  http://127.0.0.1:5000/api/v1/compliance/companies/C-2019-001
-```
-
-Run an employment check:
-
-```bash
-curl -X POST \
-  -H "X-API-Key: key-labour" \
-  -H "Content-Type: application/json" \
-  -d '{"id_number":"PT9900114","company_reg":"C-2019-001"}' \
-  http://127.0.0.1:5000/api/v1/compliance/employment-checks
-```
-
-The Postman collection is located at `postman/legal-status-checker.postman_collection.json` and can be imported into Postman or Insomnia.
-
-## Demonstration Data
-
+## Demo data
 | ID | Subject | Verdict |
-|---|---|---|
-| 8001015800081 | Thandinkosi Dlamini (citizen) | COMPLIANT |
+|----|---------|---------|
+| 8001015800081 | Thandi Dlamini (citizen) | COMPLIANT |
 | EG7788991 | Ahmed Hassan, valid work permit | COMPLIANT |
 | CN5566772 | Li Wei, expired work permit | NON_COMPLIANT |
 | 8505125800082 | Sipho Nkosi, pending case | REVIEW |
@@ -127,21 +69,12 @@ The Postman collection is located at `postman/legal-status-checker.postman_colle
 | C-2020-014 | Kingdom Traders (expired licence) | NON_COMPLIANT |
 | C-2021-077 | Mbabane Logistics (labour violation) | NON_COMPLIANT |
 
-**Note:** All demonstration data is fictitious. The rules are a simplified model and should not be treated as an exact statement of Eswatini law.
+All data is fictitious. Rules are a simplified model, not the exact law of Eswatini.
 
-## Repository Contents
-
-- `gateway/` – API gateway, authentication, access control, orchestration, rules, and audit functions.
-- `services/` – Home Affairs, Police, and Commerce & Industry services.
-- `common/` – shared project functionality, including security.
-- `tests/` – integration tests.
-- `postman/` – API testing collection.
-- `docs/` – architecture and design diagrams and the project report.
-- `slides/` – presentation file and its build script.
-- `report/` – report-generation script and PDF report.
-- `run_all.py` – starts the project services.
-- `requirements.txt` – Python dependencies.
-
-## Disclaimer
-
-This project is an academic demonstration. It does not connect to official government systems, and its sample records and compliance rules are for demonstration purposes only.
+## Push to GitHub
+```bash
+git init && git add . && git commit -m "Legal Status Checker"
+git branch -M main
+git remote add origin https://github.com/<you>/legal-status-checker.git
+git push -u origin main        # then add your partner as a collaborator
+```
