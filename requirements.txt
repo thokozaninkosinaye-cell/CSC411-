@@ -1,0 +1,4 @@
+Flask>=3.0
+requests>=2.31
+PyJWT>=2.7
+gunicorn>=21.2; platform_system != "Windows"

@@ -1,0 +1,4 @@
+digraph S { rankdir=LR; node[shape=box,fontname="Helvetica",fontsize=10,style="rounded,filled",fillcolor="#eef3fa"]; edge[fontname="Helvetica",fontsize=9];
+ O[label="Officer"]; G[label="Gateway"]; C[label="Commerce"]; H[label="Home Affairs"]; P[label="Police"]; R[label="Rules engine"]; A[label="Audit"];
+ O->G[label="1 POST employment-check"]; G->C[label="2 standing + employees"]; G->H[label="3 immigration-status (parallel)"]; G->P[label="4 clearance (parallel)"];
+ G->R[label="5 assess"]; G->A[label="6 record"]; G->O[label="7 report"]; }

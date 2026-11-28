@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Legal Status Checker</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/theme.js"></script>
+</head><body>
+<header><div><b>Legal Status Checker</b><br><small>Immigration &amp; labour-law compliance - Home Affairs · Police · Commerce &amp; Industry</small></div>
+ <button id="theme-toggle" type="button" class="theme" aria-pressed="false">Dark mode</button></header>
+<main class="login-wrap">
+ <section class="card login-card">
+  <h1>Sign in</h1>
+  <p class="notice">Use the account an administrator created for you.</p>
+  <p id="login-info" class="notice" role="status" hidden></p>
+  <p id="login-error" class="bad" role="alert" hidden></p>
+  <form id="login-form" method="post" action="/login" novalidate>
+   <label for="username">Username</label>
+   <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+   <label for="password">Password</label>
+   <div class="pw-row">
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button id="pw-toggle" type="button" class="small alt" aria-pressed="false" aria-controls="password">Show</button>
+   </div>
+   <button id="login-submit" type="submit">Sign in</button>
+  </form>
+  <noscript><p class="bad">JavaScript is required to sign in.</p></noscript>
+ </section>
+</main>
+<script src="/static/login.js"></script>
+</body></html>
