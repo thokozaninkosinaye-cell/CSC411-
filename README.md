@@ -118,7 +118,7 @@ The Postman collection is located at `postman/legal-status-checker.postman_colle
 
 | ID | Subject | Verdict |
 |---|---|---|
-| 8001015800081 | Thandi Dlamini (citizen) | COMPLIANT |
+| 8001015800081 | Thandinkosi Dlamini (citizen) | COMPLIANT |
 | EG7788991 | Ahmed Hassan, valid work permit | COMPLIANT |
 | CN5566772 | Li Wei, expired work permit | NON_COMPLIANT |
 | 8505125800082 | Sipho Nkosi, pending case | REVIEW |
