@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+data/
+certs/
+.env
+.git/
+.github/
+tests/
+docs/
+report/
+slides/
+postman/
+htmlcov/

@@ -1,0 +1,97 @@
+# One container per institution. The three ministry services sit on an INTERNAL network: they publish no ports and
+# are reachable only from the gateway, over HTTPS, each with its own service key. Run ./scripts/setup.sh once
+# first (creates the TLS certificate and a .env with random secrets), then:  docker compose up --build
+name: legal-status-checker
+
+x-service: &service
+  build: .
+  restart: unless-stopped
+  read_only: true
+  tmpfs: ["/tmp"]
+  cap_drop: ["ALL"]
+  security_opt: ["no-new-privileges:true"]
+  networks: [backend]
+  healthcheck:
+    test: ["CMD", "python", "healthcheck.py"]
+    interval: 10s
+    timeout: 5s
+    retries: 5
+    start_period: 5s
+
+x-tls: &tls
+  TLS_CERT: /certs/cert.pem
+  TLS_KEY: /certs/key.pem
+
+services:
+  home-affairs:
+    <<: *service
+    environment:
+      <<: *tls
+      APP: "services.home_affairs.app:create_app()"
+      PORT: "5001"
+      HOME_AFFAIRS_DB: /data/home_affairs.db
+      HOME_AFFAIRS_SERVICE_KEY: ${HOME_AFFAIRS_SERVICE_KEY:?run ./scripts/setup.sh}
+    volumes: ["home-affairs-data:/data", "./certs:/certs:ro"]
+
+  police:
+    <<: *service
+    environment:
+      <<: *tls
+      APP: "services.police.app:create_app()"
+      PORT: "5002"
+      POLICE_DB: /data/police.db
+      POLICE_SERVICE_KEY: ${POLICE_SERVICE_KEY:?run ./scripts/setup.sh}
+    volumes: ["police-data:/data", "./certs:/certs:ro"]
+
+  commerce:
+    <<: *service
+    environment:
+      <<: *tls
+      APP: "services.commerce.app:create_app()"
+      PORT: "5003"
+      COMMERCE_DB: /data/commerce.db
+      COMMERCE_SERVICE_KEY: ${COMMERCE_SERVICE_KEY:?run ./scripts/setup.sh}
+    volumes: ["commerce-data:/data", "./certs:/certs:ro"]
+
+  gateway:
+    <<: *service
+    networks: [backend, frontend]
+    ports: ["${GATEWAY_PORT:-5000}:5000"]
+    depends_on:
+      home-affairs: {condition: service_healthy}
+      police: {condition: service_healthy}
+      commerce: {condition: service_healthy}
+    environment:
+      <<: *tls
+      APP: "gateway.app:create_app()"
+      PORT: "5000"
+      HEALTH_PATH: /api/v1/health
+      HA_URL: https://home-affairs:5001
+      POLICE_URL: https://police:5002
+      COMMERCE_URL: https://commerce:5003
+      SERVICE_CA_BUNDLE: /certs/cert.pem
+      HOME_AFFAIRS_SERVICE_KEY: ${HOME_AFFAIRS_SERVICE_KEY:?run ./scripts/setup.sh}
+      POLICE_SERVICE_KEY: ${POLICE_SERVICE_KEY:?run ./scripts/setup.sh}
+      COMMERCE_SERVICE_KEY: ${COMMERCE_SERVICE_KEY:?run ./scripts/setup.sh}
+      JWT_SECRET: ${JWT_SECRET:?run ./scripts/setup.sh}
+      KEY_IMMIGRATION: ${KEY_IMMIGRATION:?run ./scripts/setup.sh}
+      KEY_POLICE: ${KEY_POLICE:?run ./scripts/setup.sh}
+      KEY_LABOUR: ${KEY_LABOUR:?run ./scripts/setup.sh}
+      KEY_ADMIN: ${KEY_ADMIN:?run ./scripts/setup.sh}
+      REQUIRE_ENV_KEYS: "1"
+      ENABLE_HSTS: "1"
+      AUDIT_DB: /data/audit.db
+      RATE_LIMIT: ${RATE_LIMIT:-120}
+      CACHE_TTL: ${CACHE_TTL:-5}
+    volumes: ["gateway-data:/data", "./certs:/certs:ro"]
+
+networks:
+  backend:
+    internal: true     # no route to or from the outside world: ministries are reachable only via the gateway
+  frontend: {}
+
+volumes:
+  home-affairs-data:
+  police-data:
+  commerce-data:
+  gateway-data:

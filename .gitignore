@@ -1,0 +1,16 @@
+*.db
+*.db-shm
+*.db-wal
+*.pyc
+.DS_Store
+.coverage
+.env
+.idea/
+.vscode/
+__pycache__/
+audit.db
+certs/
+coverage.xml
+data/
+htmlcov/
+venv/
